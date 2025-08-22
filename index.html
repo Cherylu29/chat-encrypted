@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Encriptado en Tiempo Real</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <header class="chat-header">
+        <h1><i class="fas fa-lock"></i> Chat Encriptado</h1>
+        <div class="connection-status">
+            <span id="status-indicator" class="status-offline"></span>
+            <span id="status-text">Desconectado</span>
+        </div>
+    </header>
+
+    <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+            <div class="welcome-message">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Bienvenido al Chat Encriptado</h3>
+                <p>Envía mensajes normales o encriptados con una clave</p>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <div class="input-group">
+                <input type="text" id="message-input" placeholder="Escribe tu mensaje..." maxlength="500">
+                <button id="send-btn" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+
+            <div class="encryption-controls">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="encrypt-toggle">
+                    <span class="checkmark"></span>
+                    Mensaje encriptado
+                </label>
+
+                <div id="key-input-container" class="key-input-container" style="display: none;">
+                    <input type="password" id="encryption-key" placeholder="Clave de encriptación" maxlength="50">
+                    <span class="key-info">
+                            <i class="fas fa-info-circle"></i>
+                            La clave debe ser compartida con el destinatario
+                        </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="decrypt-section">
+        <h3><i class="fas fa-unlock"></i> Desencriptar Mensajes Automáticamente</h3>
+        <div class="decrypt-controls">
+            <input type="password" id="decrypt-key" placeholder="Ingresa la clave para desencriptar automáticamente">
+            <button id="decrypt-btn" class="decrypt-btn">
+                <i class="fas fa-key"></i> Desencriptar Ahora
+            </button>
+        </div>
+        <p class="decrypt-info">
+            <i class="fas fa-info-circle"></i>
+            La desencriptación se realiza localmente sin enviar solicitudes al servidor
+        </p>
+    </div>
+
+    <div class="help-section">
+        <details>
+            <summary><i class="fas fa-question-circle"></i> ¿Cómo funciona?</summary>
+            <div class="help-content">
+                <h4>Mensajes Normales:</h4>
+                <p>Se envían y reciben directamente sin encriptación.</p>
+
+                <h4>Mensajes Encriptados:</h4>
+                <ul>
+                    <li>Marca la casilla "Mensaje encriptado"</li>
+                    <li>Ingresa una clave (ej: 123)</li>
+                    <li>Escribe tu mensaje y envíalo</li>
+                    <li>El destinatario debe ingresar la misma clave para ver el mensaje</li>
+                </ul>
+
+                <h4>Para Desencriptar:</h4>
+                <p>Usa la sección "Desencriptar Mensajes Automáticamente" con la clave correcta. La desencriptación se realiza localmente sin enviar solicitudes al servidor.</p>
+            </div>
+        </details>
+    </div>
+</div>
+
+<script src="client.js"></script>
+</body>
+</html>
